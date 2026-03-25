@@ -1,0 +1,876 @@
+{
+  "TIME.TICK_INTERVAL": {
+    "label": "基础Tick间隔(ms)",
+    "value": 100,
+    "default": 100
+  },
+  "TIME.TICKS_PER_DAY": {
+    "label": "每天Tick数",
+    "value": 30,
+    "default": 30
+  },
+  "TIME.NATURAL_EXP_REAL_SEC": {
+    "label": "自然经验结算间隔(秒)",
+    "value": 1,
+    "default": 1
+  },
+  "INITIAL_MONEY": {
+    "label": "初始资金",
+    "value": 50000000,
+    "default": 50000000
+  },
+  "SATISFACTION.BASE": {
+    "label": "基础满意度 B_基础",
+    "value": 0.5,
+    "default": 0.5
+  },
+  "SATISFACTION.MOVE_IN_THRESHOLD": {
+    "label": "搬入满意度门槛",
+    "value": 0.4,
+    "default": 0.4
+  },
+  "SATISFACTION.MOVE_IN_LAMBDA": {
+    "label": "搬入速度系数 λ",
+    "value": 0.1,
+    "default": 0.1
+  },
+  "SATISFACTION.WEIGHTS.residential": {
+    "label": "住宅维度权重",
+    "value": 0.25,
+    "default": 0.25
+  },
+  "SATISFACTION.WEIGHTS.office": {
+    "label": "办公维度权重",
+    "value": 0.25,
+    "default": 0.25
+  },
+  "SATISFACTION.WEIGHTS.commercial": {
+    "label": "商业维度权重",
+    "value": 0.25,
+    "default": 0.25
+  },
+  "SATISFACTION.WEIGHTS.medical": {
+    "label": "医疗维度权重(待实现)",
+    "value": 0,
+    "default": 0
+  },
+  "SATISFACTION.WEIGHTS.police": {
+    "label": "治安维度权重(待实现)",
+    "value": 0,
+    "default": 0
+  },
+  "SATISFACTION.WEIGHTS.fire": {
+    "label": "消防维度权重(待实现)",
+    "value": 0,
+    "default": 0
+  },
+  "SATISFACTION.WEIGHTS.environment": {
+    "label": "环境维度权重(待实现)",
+    "value": 0,
+    "default": 0
+  },
+  "SATISFACTION.WEIGHTS.traffic": {
+    "label": "交通维度权重(待实现)",
+    "value": 0,
+    "default": 0
+  },
+  "SATISFACTION.WEIGHTS.education": {
+    "label": "教育维度权重(待实现)",
+    "value": 0,
+    "default": 0
+  },
+  "SATISFACTION.RESIDENTIAL.W_STAR_MATCH": {
+    "label": "星级匹配权重 w1",
+    "value": 0.35,
+    "default": 0.35
+  },
+  "SATISFACTION.RESIDENTIAL.W_COMFORT_MATCH": {
+    "label": "舒适度匹配权重 w2",
+    "value": 0.25,
+    "default": 0.25
+  },
+  "SATISFACTION.RESIDENTIAL.W_COVERAGE": {
+    "label": "住房覆盖权重 w3",
+    "value": 0.4,
+    "default": 0.4
+  },
+  "SATISFACTION.OFFICE.W_JOB_MATCH": {
+    "label": "就业匹配度权重",
+    "value": 0.2,
+    "default": 0.2
+  },
+  "SATISFACTION.OFFICE.W_EMPLOYMENT": {
+    "label": "就业率权重",
+    "value": 0.8,
+    "default": 0.8
+  },
+  "SATISFACTION.OFFICE.DEFAULT_JOB_MATCH": {
+    "label": "就业匹配度默认值",
+    "value": 0.5,
+    "default": 0.5
+  },
+  "LEVEL.TABLE.0.nextExp": {
+    "label": "Lv1→2 所需经验",
+    "value": 120,
+    "default": 120
+  },
+  "LEVEL.TABLE.1.nextExp": {
+    "label": "Lv2→3 所需经验",
+    "value": 180,
+    "default": 180
+  },
+  "LEVEL.TABLE.2.nextExp": {
+    "label": "Lv3→4 所需经验",
+    "value": 220,
+    "default": 220
+  },
+  "LEVEL.TABLE.3.nextExp": {
+    "label": "Lv4→5 所需经验",
+    "value": 260,
+    "default": 260
+  },
+  "LEVEL.TABLE.4.nextExp": {
+    "label": "Lv5→6 所需经验",
+    "value": 320,
+    "default": 320
+  },
+  "LEVEL.TABLE.5.nextExp": {
+    "label": "Lv6→7 所需经验",
+    "value": 420,
+    "default": 420
+  },
+  "LEVEL.FIRST_BUILD_EXP.res1": {
+    "label": "首建1星住宅经验",
+    "value": 25,
+    "default": 25
+  },
+  "LEVEL.FIRST_BUILD_EXP.com1": {
+    "label": "首建1星商业经验",
+    "value": 20,
+    "default": 20
+  },
+  "LEVEL.FIRST_BUILD_EXP.off1": {
+    "label": "首建1星办公经验",
+    "value": 25,
+    "default": 25
+  },
+  "LEVEL.FIRST_BUILD_EXP.res2": {
+    "label": "首建2星住宅经验",
+    "value": 20,
+    "default": 20
+  },
+  "LEVEL.FIRST_BUILD_EXP.com2": {
+    "label": "首建2星商业经验",
+    "value": 18,
+    "default": 18
+  },
+  "LEVEL.FIRST_BUILD_EXP.off2": {
+    "label": "首建2星办公经验",
+    "value": 20,
+    "default": 20
+  },
+  "LEVEL.FIRST_BUILD_EXP.res3": {
+    "label": "首建3星住宅经验",
+    "value": 22,
+    "default": 22
+  },
+  "LEVEL.FIRST_BUILD_EXP.com3": {
+    "label": "首建3星商业经验",
+    "value": 22,
+    "default": 22
+  },
+  "LEVEL.FIRST_BUILD_EXP.off3": {
+    "label": "首建3星办公经验",
+    "value": 25,
+    "default": 25
+  },
+  "LEVEL.FIRST_BUILD_EXP.resHD1": {
+    "label": "首建1星公寓经验"
+  },
+  "LEVEL.FIRST_BUILD_EXP.resHD2": {
+    "label": "首建2星公寓经验"
+  },
+  "LEVEL.FIRST_BUILD_EXP.resHD3": {
+    "label": "首建3星公寓经验"
+  },
+  "LEVEL.FIRST_BUILD_EXP.medical1": {
+    "label": "首建社区诊所经验",
+    "value": 15,
+    "default": 15
+  },
+  "LEVEL.FIRST_BUILD_EXP.education1": {
+    "label": "首建小学经验",
+    "value": 35,
+    "default": 35
+  },
+  "LEVEL.FIRST_BUILD_EXP.police1": {
+    "label": "首建治安岗亭经验",
+    "value": 35,
+    "default": 35
+  },
+  "LEVEL.FIRST_BUILD_EXP.fire1": {
+    "label": "首建小型消防站经验",
+    "value": 30,
+    "default": 30
+  },
+  "LEVEL.FIRST_BUILD_EXP.park1": {
+    "label": "首建小公园经验",
+    "value": 30,
+    "default": 30
+  },
+  "LEVEL.FIRST_BUILD_EXP.medical2": {
+    "label": "首建综合医院经验",
+    "value": 40,
+    "default": 40
+  },
+  "LEVEL.FIRST_BUILD_EXP.police2": {
+    "label": "首建警察分局经验",
+    "value": 40,
+    "default": 40
+  },
+  "LEVEL.FIRST_BUILD_EXP.fire2": {
+    "label": "首建区域消防局经验",
+    "value": 40,
+    "default": 40
+  },
+  "LEVEL.FIRST_BUILD_EXP.education2": {
+    "label": "首建中学经验",
+    "value": 45,
+    "default": 45
+  },
+  "LEVEL.FIRST_BUILD_EXP.park2": {
+    "label": "首建大型公园经验",
+    "value": 35,
+    "default": 35
+  },
+  "BUILDINGS.residential.1.cost": {
+    "label": "1星住宅造价",
+    "value": 5000,
+    "default": 5000
+  },
+  "BUILDINGS.residential.1.maintenance": {
+    "label": "1星住宅日维护费",
+    "value": 30,
+    "default": 30
+  },
+  "BUILDINGS.residential.1.families": {
+    "label": "1星住宅容纳家庭数",
+    "value": 4,
+    "default": 4
+  },
+  "BUILDINGS.residential.2.cost": {
+    "label": "2星住宅造价",
+    "value": 15000,
+    "default": 15000
+  },
+  "BUILDINGS.residential.2.maintenance": {
+    "label": "2星住宅日维护费",
+    "value": 80,
+    "default": 80
+  },
+  "BUILDINGS.residential.2.families": {
+    "label": "2星住宅容纳家庭数",
+    "value": 8,
+    "default": 8
+  },
+  "BUILDINGS.residential.3.cost": {
+    "label": "3星住宅造价",
+    "value": 40000,
+    "default": 40000
+  },
+  "BUILDINGS.residential.3.maintenance": {
+    "label": "3星住宅日维护费",
+    "value": 200,
+    "default": 200
+  },
+  "BUILDINGS.residential.3.families": {
+    "label": "3星住宅容纳家庭数",
+    "value": 6,
+    "default": 6
+  },
+  "BUILDINGS.residentialHD.1.cost": {
+    "label": "1星公寓造价",
+    "value": 15000,
+    "default": 15000
+  },
+  "BUILDINGS.residentialHD.1.maintenance": {
+    "label": "1星公寓日维护费",
+    "value": 100,
+    "default": 100
+  },
+  "BUILDINGS.residentialHD.1.families": {
+    "label": "1星公寓容纳家庭数",
+    "value": 12,
+    "default": 12
+  },
+  "BUILDINGS.residentialHD.2.cost": {
+    "label": "2星公寓造价",
+    "value": 45000,
+    "default": 45000
+  },
+  "BUILDINGS.residentialHD.2.maintenance": {
+    "label": "2星公寓日维护费",
+    "value": 250,
+    "default": 250
+  },
+  "BUILDINGS.residentialHD.2.families": {
+    "label": "2星公寓容纳家庭数",
+    "value": 24,
+    "default": 24
+  },
+  "BUILDINGS.residentialHD.3.cost": {
+    "label": "3星公寓造价",
+    "value": 100000,
+    "default": 100000
+  },
+  "BUILDINGS.residentialHD.3.maintenance": {
+    "label": "3星公寓日维护费",
+    "value": 550,
+    "default": 550
+  },
+  "BUILDINGS.residentialHD.3.families": {
+    "label": "3星公寓容纳家庭数",
+    "value": 18,
+    "default": 18
+  },
+  "BUILDINGS.commercial.1.cost": {
+    "label": "1星商业造价",
+    "value": 8000,
+    "default": 8000
+  },
+  "BUILDINGS.commercial.1.maintenance": {
+    "label": "1星商业日维护费",
+    "value": 50,
+    "default": 50
+  },
+  "BUILDINGS.commercial.1.slots": {
+    "label": "1星商业商户槽位",
+    "value": 3,
+    "default": 3
+  },
+  "BUILDINGS.commercial.1.supplyPerSlot": {
+    "label": "1星商业每槽供给",
+    "value": 20,
+    "default": 20
+  },
+  "BUILDINGS.commercial.2.cost": {
+    "label": "2星商业造价",
+    "value": 25000,
+    "default": 25000
+  },
+  "BUILDINGS.commercial.2.maintenance": {
+    "label": "2星商业日维护费",
+    "value": 120,
+    "default": 120
+  },
+  "BUILDINGS.commercial.2.slots": {
+    "label": "2星商业商户槽位",
+    "value": 5,
+    "default": 5
+  },
+  "BUILDINGS.commercial.2.supplyPerSlot": {
+    "label": "2星商业每槽供给",
+    "value": 30,
+    "default": 30
+  },
+  "BUILDINGS.commercial.3.cost": {
+    "label": "3星商业造价",
+    "value": 60000,
+    "default": 60000
+  },
+  "BUILDINGS.commercial.3.maintenance": {
+    "label": "3星商业日维护费",
+    "value": 280,
+    "default": 280
+  },
+  "BUILDINGS.commercial.3.slots": {
+    "label": "3星商业商户槽位",
+    "value": 4,
+    "default": 4
+  },
+  "BUILDINGS.commercial.3.supplyPerSlot": {
+    "label": "3星商业每槽供给",
+    "value": 50,
+    "default": 50
+  },
+  "BUILDINGS.office.1.cost": {
+    "label": "1星办公造价",
+    "value": 10000,
+    "default": 10000
+  },
+  "BUILDINGS.office.1.maintenance": {
+    "label": "1星办公日维护费",
+    "value": 60,
+    "default": 60
+  },
+  "BUILDINGS.office.1.jobs": {
+    "label": "1星办公岗位数",
+    "value": 80,
+    "default": 80
+  },
+  "BUILDINGS.office.2.cost": {
+    "label": "2星办公造价",
+    "value": 30000,
+    "default": 30000
+  },
+  "BUILDINGS.office.2.maintenance": {
+    "label": "2星办公日维护费",
+    "value": 150,
+    "default": 150
+  },
+  "BUILDINGS.office.2.jobs": {
+    "label": "2星办公岗位数",
+    "value": 80,
+    "default": 80
+  },
+  "BUILDINGS.office.3.cost": {
+    "label": "3星办公造价",
+    "value": 70000,
+    "default": 70000
+  },
+  "BUILDINGS.office.3.maintenance": {
+    "label": "3星办公日维护费",
+    "value": 350,
+    "default": 350
+  },
+  "BUILDINGS.office.3.jobs": {
+    "label": "3星办公岗位数",
+    "value": 80,
+    "default": 80
+  },
+  "DEMAND.SMOOTH_SPEED": {
+    "label": "需求条平滑速度",
+    "value": 0.08,
+    "default": 0.08
+  },
+  "DEMAND.RESIDENTIAL_K.1": {
+    "label": "住宅1星队列上限K",
+    "value": 30,
+    "default": 30
+  },
+  "DEMAND.RESIDENTIAL_K.2": {
+    "label": "住宅2星队列上限K",
+    "value": 20,
+    "default": 20
+  },
+  "DEMAND.RESIDENTIAL_K.3": {
+    "label": "住宅3星队列上限K",
+    "value": 10,
+    "default": 10
+  },
+  "DEMAND.COMMERCIAL_G_PER_PERSON": {
+    "label": "每人商业需求值G",
+    "value": 1,
+    "default": 1
+  },
+  "DEMAND.COMMERCIAL_K.1": {
+    "label": "商业1星缺口上限K",
+    "value": 100,
+    "default": 100
+  },
+  "DEMAND.COMMERCIAL_K.2": {
+    "label": "商业2星缺口上限K",
+    "value": 60,
+    "default": 60
+  },
+  "DEMAND.COMMERCIAL_K.3": {
+    "label": "商业3星缺口上限K",
+    "value": 30,
+    "default": 30
+  },
+  "DEMAND.OFFICE_G_PER_PERSON": {
+    "label": "每人办公需求值G",
+    "value": 1,
+    "default": 1
+  },
+  "DEMAND.OFFICE_K.1": {
+    "label": "办公1星缺口上限K",
+    "value": 100,
+    "default": 100
+  },
+  "DEMAND.OFFICE_K.2": {
+    "label": "办公2星缺口上限K",
+    "value": 60,
+    "default": 60
+  },
+  "DEMAND.OFFICE_K.3": {
+    "label": "办公3星缺口上限K",
+    "value": 30,
+    "default": 30
+  },
+  "CITIZEN.FAMILY_SIZE.min": {
+    "label": "家庭最小人口",
+    "value": 2,
+    "default": 2
+  },
+  "CITIZEN.FAMILY_SIZE.max": {
+    "label": "家庭最大人口",
+    "value": 5,
+    "default": 5
+  },
+  "CITIZEN.INITIAL_WEALTH.min": {
+    "label": "初始财富下限",
+    "value": 5000,
+    "default": 5000
+  },
+  "CITIZEN.INITIAL_WEALTH.max": {
+    "label": "初始财富上限",
+    "value": 50000,
+    "default": 50000
+  },
+  "CITIZEN.DAILY_WAGE.low": {
+    "label": "低级岗位日薪",
+    "value": 200,
+    "default": 200
+  },
+  "CITIZEN.DAILY_WAGE.mid": {
+    "label": "中级岗位日薪",
+    "value": 500,
+    "default": 500
+  },
+  "CITIZEN.DAILY_WAGE.high": {
+    "label": "高级岗位日薪",
+    "value": 1000,
+    "default": 1000
+  },
+  "CITIZEN.DAILY_EXPENSE": {
+    "label": "居民每日消费基数",
+    "value": 80,
+    "default": 80
+  },
+  "CITIZEN.MOVE_IN_WEALTH.1.0.weight": {
+    "label": "低财富区间权重",
+    "value": 1,
+    "default": 1
+  },
+  "CITIZEN.MOVE_IN_WEALTH.2.0.weight": {
+    "label": "低财富(→1星)权重",
+    "value": 1,
+    "default": 1
+  },
+  "CITIZEN.MOVE_IN_WEALTH.2.1.weight": {
+    "label": "中财富(→2星)权重",
+    "value": 0,
+    "default": 0
+  },
+  "CITIZEN.MOVE_IN_WEALTH.3.0.weight": {
+    "label": "低财富(→1星)权重",
+    "value": 0.7,
+    "default": 0.7
+  },
+  "CITIZEN.MOVE_IN_WEALTH.3.1.weight": {
+    "label": "中财富(→2星)权重",
+    "value": 0.3,
+    "default": 0.3
+  },
+  "CITIZEN.MOVE_IN_WEALTH.3.2.weight": {
+    "label": "高财富(→3星)权重",
+    "value": 0,
+    "default": 0
+  },
+  "CITIZEN.MOVE_IN_WEALTH.4.0.weight": {
+    "label": "低财富(→1星)权重",
+    "value": 0.5,
+    "default": 0.5
+  },
+  "CITIZEN.MOVE_IN_WEALTH.4.1.weight": {
+    "label": "中财富(→2星)权重",
+    "value": 0.38,
+    "default": 0.38
+  },
+  "CITIZEN.MOVE_IN_WEALTH.4.2.weight": {
+    "label": "高财富(→3星)权重",
+    "value": 0.12,
+    "default": 0.12
+  },
+  "CITIZEN.MOVE_IN_WEALTH.5.0.weight": {
+    "label": "低财富(→1星)权重",
+    "value": 0.38,
+    "default": 0.38
+  },
+  "CITIZEN.MOVE_IN_WEALTH.5.1.weight": {
+    "label": "中财富(→2星)权重",
+    "value": 0.4,
+    "default": 0.4
+  },
+  "CITIZEN.MOVE_IN_WEALTH.5.2.weight": {
+    "label": "高财富(→3星)权重",
+    "value": 0.22,
+    "default": 0.22
+  },
+  "CITIZEN.MOVE_IN_WEALTH.6.0.weight": {
+    "label": "低财富(→1星)权重",
+    "value": 0.28,
+    "default": 0.28
+  },
+  "CITIZEN.MOVE_IN_WEALTH.6.1.weight": {
+    "label": "中财富(→2星)权重",
+    "value": 0.4,
+    "default": 0.4
+  },
+  "CITIZEN.MOVE_IN_WEALTH.6.2.weight": {
+    "label": "高财富(→3星)权重",
+    "value": 0.32,
+    "default": 0.32
+  },
+  "CITIZEN.MOVE_IN_WEALTH.7.0.weight": {
+    "label": "低财富(→1星)权重",
+    "value": 0.2,
+    "default": 0.2
+  },
+  "CITIZEN.MOVE_IN_WEALTH.7.1.weight": {
+    "label": "中财富(→2星)权重",
+    "value": 0.38,
+    "default": 0.38
+  },
+  "CITIZEN.MOVE_IN_WEALTH.7.2.weight": {
+    "label": "高财富(→3星)权重",
+    "value": 0.42,
+    "default": 0.42
+  },
+  "ECONOMY.SHOP_DAILY_COST": {
+    "label": "商户每日固定成本",
+    "value": 500,
+    "default": 500
+  },
+  "ECONOMY.BANKRUPTCY_DAYS": {
+    "label": "倒闭判定天数",
+    "value": 30,
+    "default": 30
+  },
+  "ECONOMY.TAX_RATE.BUSINESS": {
+    "label": "营业税率",
+    "value": 0.1,
+    "default": 0.1
+  },
+  "ECONOMY.TAX_RATE.INCOME": {
+    "label": "个税税率",
+    "value": 0.05,
+    "default": 0.05
+  },
+  "ECONOMY.TAX_RATE.PROPERTY": {
+    "label": "房产税率",
+    "value": 0.08,
+    "default": 0.08
+  },
+  "ECONOMY.SHOP_BASE_REVENUE.1": {
+    "label": "1星商户基础日收入",
+    "value": 800,
+    "default": 800
+  },
+  "ECONOMY.SHOP_BASE_REVENUE.2": {
+    "label": "2星商户基础日收入",
+    "value": 2000,
+    "default": 2000
+  },
+  "ECONOMY.SHOP_BASE_REVENUE.3": {
+    "label": "3星商户基础日收入",
+    "value": 5000,
+    "default": 5000
+  },
+  "ECONOMY.REVENUE_POP_FACTOR": {
+    "label": "收入人口影响系数",
+    "value": 0.5,
+    "default": 0.5
+  },
+  "SERVICE.medical.1.cost": {
+    "label": "社区诊所造价",
+    "value": 6000,
+    "default": 6000
+  },
+  "SERVICE.medical.1.maintenance": {
+    "label": "社区诊所日维护费",
+    "value": 40,
+    "default": 40
+  },
+  "SERVICE.medical.1.coverage": {
+    "label": "社区诊所覆盖人口",
+    "value": 200,
+    "default": 200
+  },
+  "SERVICE.medical.1.effect": {
+    "label": "社区诊所满意度加成",
+    "value": 0.03,
+    "default": 0.03
+  },
+  "SERVICE.medical.2.cost": {
+    "label": "综合医院造价",
+    "value": 45000,
+    "default": 45000
+  },
+  "SERVICE.medical.2.maintenance": {
+    "label": "综合医院日维护费",
+    "value": 300,
+    "default": 300
+  },
+  "SERVICE.medical.2.coverage": {
+    "label": "综合医院覆盖人口",
+    "value": 600,
+    "default": 600
+  },
+  "SERVICE.medical.2.effect": {
+    "label": "综合医院满意度加成",
+    "value": 0.05,
+    "default": 0.05
+  },
+  "SERVICE.police.1.cost": {
+    "label": "治安岗亭造价",
+    "value": 7000,
+    "default": 7000
+  },
+  "SERVICE.police.1.maintenance": {
+    "label": "治安岗亭日维护费",
+    "value": 45,
+    "default": 45
+  },
+  "SERVICE.police.1.coverage": {
+    "label": "治安岗亭覆盖人口",
+    "value": 250,
+    "default": 250
+  },
+  "SERVICE.police.1.effect": {
+    "label": "治安岗亭满意度加成",
+    "value": 0.03,
+    "default": 0.03
+  },
+  "SERVICE.police.2.cost": {
+    "label": "警察分局造价",
+    "value": 50000,
+    "default": 50000
+  },
+  "SERVICE.police.2.maintenance": {
+    "label": "警察分局日维护费",
+    "value": 320,
+    "default": 320
+  },
+  "SERVICE.police.2.coverage": {
+    "label": "警察分局覆盖人口",
+    "value": 700,
+    "default": 700
+  },
+  "SERVICE.police.2.effect": {
+    "label": "警察分局满意度加成",
+    "value": 0.05,
+    "default": 0.05
+  },
+  "SERVICE.fire.1.cost": {
+    "label": "小型消防站造价",
+    "value": 8000,
+    "default": 8000
+  },
+  "SERVICE.fire.1.maintenance": {
+    "label": "小型消防站日维护费",
+    "value": 50,
+    "default": 50
+  },
+  "SERVICE.fire.1.coverage": {
+    "label": "小型消防站覆盖人口",
+    "value": 300,
+    "default": 300
+  },
+  "SERVICE.fire.1.effect": {
+    "label": "小型消防站满意度加成",
+    "value": 0.03,
+    "default": 0.03
+  },
+  "SERVICE.fire.2.cost": {
+    "label": "区域消防局造价",
+    "value": 55000,
+    "default": 55000
+  },
+  "SERVICE.fire.2.maintenance": {
+    "label": "区域消防局日维护费",
+    "value": 350,
+    "default": 350
+  },
+  "SERVICE.fire.2.coverage": {
+    "label": "区域消防局覆盖人口",
+    "value": 800,
+    "default": 800
+  },
+  "SERVICE.fire.2.effect": {
+    "label": "区域消防局满意度加成",
+    "value": 0.05,
+    "default": 0.05
+  },
+  "SERVICE.education.1.cost": {
+    "label": "小学造价",
+    "value": 9000,
+    "default": 9000
+  },
+  "SERVICE.education.1.maintenance": {
+    "label": "小学日维护费",
+    "value": 55,
+    "default": 55
+  },
+  "SERVICE.education.1.coverage": {
+    "label": "小学覆盖人口",
+    "value": 200,
+    "default": 200
+  },
+  "SERVICE.education.1.effect": {
+    "label": "小学满意度加成",
+    "value": 0.04,
+    "default": 0.04
+  },
+  "SERVICE.education.2.cost": {
+    "label": "中学造价",
+    "value": 50000,
+    "default": 50000
+  },
+  "SERVICE.education.2.maintenance": {
+    "label": "中学日维护费",
+    "value": 350,
+    "default": 350
+  },
+  "SERVICE.education.2.coverage": {
+    "label": "中学覆盖人口",
+    "value": 500,
+    "default": 500
+  },
+  "SERVICE.education.2.effect": {
+    "label": "中学满意度加成",
+    "value": 0.06,
+    "default": 0.06
+  },
+  "SERVICE.park.1.cost": {
+    "label": "小公园造价",
+    "value": 5000,
+    "default": 5000
+  },
+  "SERVICE.park.1.maintenance": {
+    "label": "小公园日维护费",
+    "value": 25,
+    "default": 25
+  },
+  "SERVICE.park.1.coverage": {
+    "label": "小公园覆盖人口",
+    "value": 300,
+    "default": 300
+  },
+  "SERVICE.park.1.effect": {
+    "label": "小公园满意度加成",
+    "value": 0.03,
+    "default": 0.03
+  },
+  "SERVICE.park.2.cost": {
+    "label": "大型公园造价",
+    "value": 40000,
+    "default": 40000
+  },
+  "SERVICE.park.2.maintenance": {
+    "label": "大型公园日维护费",
+    "value": 200,
+    "default": 200
+  },
+  "SERVICE.park.2.coverage": {
+    "label": "大型公园覆盖人口",
+    "value": 1000,
+    "default": 1000
+  },
+  "SERVICE.park.2.effect": {
+    "label": "大型公园满意度加成",
+    "value": 0.06,
+    "default": 0.06
+  }
+}

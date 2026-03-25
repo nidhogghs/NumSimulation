@@ -1,0 +1,15 @@
+{
+    "iwiki.boundDocuments": [
+        {
+            "pageId": "4017145227",
+            "title": "城建相关",
+            "spaceKey": "dsgame",
+            "spaceId": 4008825237,
+            "spaceName": "Greed Island",
+            "isDirectory": true,
+            "spaceRoot": false,
+            "contentType": "FOLDER",
+            "syncPath": ".iwiki"
+        }
+    ]
+}

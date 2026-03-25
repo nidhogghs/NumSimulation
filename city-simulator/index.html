@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>城市模拟器 - 数值模拟系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部信息栏 -->
+        <header id="top-bar">
+            <div class="top-left">
+                <div class="city-name">🏙️ 新城市</div>
+                <div class="city-level" id="city-level">Lv.1</div>
+                <div class="exp-bar-container">
+                    <div class="exp-bar" id="exp-bar"></div>
+                    <span class="exp-text" id="exp-text">0 / 120</span>
+                </div>
+            </div>
+            <div class="top-center">
+                <div class="resource" id="money">💰 ¥500,000</div>
+                <div class="resource" id="population">👥 人口: 0</div>
+                <div class="resource" id="families">🏠 家庭: 0</div>
+            </div>
+            <div class="top-right">
+                <div class="satisfaction" id="satisfaction">😊 满意度: 50%</div>
+                <div class="game-day" id="game-day">📅 第 1 天</div>
+                <div class="speed-controls">
+                    <button id="btn-pause" class="speed-btn active" title="暂停">⏸</button>
+                    <button id="btn-speed1" class="speed-btn" title="正常速度">▶</button>
+                    <button id="btn-speed2" class="speed-btn" title="2倍速">▶▶</button>
+                    <button id="btn-speed3" class="speed-btn" title="5倍速">▶▶▶</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主体区域 -->
+        <div id="main-area">
+            <!-- 左侧需求面板 -->
+            <aside id="demand-panel">
+                <h3>📊 需求面板</h3>
+                
+                <div class="demand-section">
+                    <div class="demand-header" onclick="toggleDemandDetail('residential')">
+                        <span>🏠 住宅需求</span>
+                        <div class="demand-bar-wrap">
+                            <div class="demand-bar residential" id="demand-residential"></div>
+                        </div>
+                        <span class="demand-value" id="demand-residential-val">0</span>
+                    </div>
+                    <div class="demand-detail" id="detail-residential">
+                        <div class="sub-demand">
+                            <span>⭐ 一星</span>
+                            <div class="demand-bar-wrap small">
+                                <div class="demand-bar res1" id="demand-res1"></div>
+                            </div>
+                            <span class="demand-value" id="demand-res1-val">0</span>
+                        </div>
+                        <div class="sub-demand">
+                            <span>⭐⭐ 二星</span>
+                            <div class="demand-bar-wrap small">
+                                <div class="demand-bar res2" id="demand-res2"></div>
+                            </div>
+                            <span class="demand-value" id="demand-res2-val">0</span>
+                        </div>
+                        <div class="sub-demand">
+                            <span>⭐⭐⭐ 三星</span>
+                            <div class="demand-bar-wrap small">
+                                <div class="demand-bar res3" id="demand-res3"></div>
+                            </div>
+                            <span class="demand-value" id="demand-res3-val">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demand-section">
+                    <div class="demand-header" onclick="toggleDemandDetail('commercial')">
+                        <span>🏪 商业需求</span>
+                        <div class="demand-bar-wrap">
+                            <div class="demand-bar commercial" id="demand-commercial"></div>
+                        </div>
+                        <span class="demand-value" id="demand-commercial-val">0</span>
+                    </div>
+                    <div class="demand-detail" id="detail-commercial">
+                        <div class="sub-demand">
+                            <span>⭐ 一星</span>
+                            <div class="demand-bar-wrap small">
+                                <div class="demand-bar com1" id="demand-com1"></div>
+                            </div>
+                            <span class="demand-value" id="demand-com1-val">0</span>
+                        </div>
+                        <div class="sub-demand">
+                            <span>⭐⭐ 二星</span>
+                            <div class="demand-bar-wrap small">
+                                <div class="demand-bar com2" id="demand-com2"></div>
+                            </div>
+                            <span class="demand-value" id="demand-com2-val">0</span>
+                        </div>
+                        <div class="sub-demand">
+                            <span>⭐⭐⭐ 三星</span>
+                            <div class="demand-bar-wrap small">
+                                <div class="demand-bar com3" id="demand-com3"></div>
+                            </div>
+                            <span class="demand-value" id="demand-com3-val">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demand-section">
+                    <div class="demand-header" onclick="toggleDemandDetail('office')">
+                        <span>🏢 办公需求</span>
+                        <div class="demand-bar-wrap">
+                            <div class="demand-bar office" id="demand-office"></div>
+                        </div>
+                        <span class="demand-value" id="demand-office-val">0</span>
+                    </div>
+                    <div class="demand-detail" id="detail-office">
+                        <div class="sub-demand">
+                            <span>⭐ 一星</span>
+                            <div class="demand-bar-wrap small">
+                                <div class="demand-bar off1" id="demand-off1"></div>
+                            </div>
+                            <span class="demand-value" id="demand-off1-val">0</span>
+                        </div>
+                        <div class="sub-demand">
+                            <span>⭐⭐ 二星</span>
+                            <div class="demand-bar-wrap small">
+                                <div class="demand-bar off2" id="demand-off2"></div>
+                            </div>
+                            <span class="demand-value" id="demand-off2-val">0</span>
+                        </div>
+                        <div class="sub-demand">
+                            <span>⭐⭐⭐ 三星</span>
+                            <div class="demand-bar-wrap small">
+                                <div class="demand-bar off3" id="demand-off3"></div>
+                            </div>
+                            <span class="demand-value" id="demand-off3-val">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+                <h3>😊 满意度明细</h3>
+                <div class="satisfaction-detail">
+                    <div class="sat-row">
+                        <span>🏠 住宅</span>
+                        <div class="sat-bar-wrap">
+                            <div class="sat-bar residential" id="sat-residential"></div>
+                        </div>
+                        <span class="sat-value" id="sat-residential-val">50%</span>
+                    </div>
+                    <div class="sat-row">
+                        <span>💼 办公</span>
+                        <div class="sat-bar-wrap">
+                            <div class="sat-bar office" id="sat-office"></div>
+                        </div>
+                        <span class="sat-value" id="sat-office-val">50%</span>
+                    </div>
+                    <div class="sat-row">
+                        <span>🏪 商业</span>
+                        <div class="sat-bar-wrap">
+                            <div class="sat-bar commercial" id="sat-commercial"></div>
+                        </div>
+                        <span class="sat-value" id="sat-commercial-val">50%</span>
+                    </div>
+                    <div class="sat-row dim">
+                        <span>🏥 医疗</span>
+                        <div class="sat-bar-wrap">
+                            <div class="sat-bar medical" id="sat-medical"></div>
+                        </div>
+                        <span class="sat-value" id="sat-medical-val">--</span>
+                    </div>
+                    <div class="sat-row dim">
+                        <span>🚔 治安</span>
+                        <div class="sat-bar-wrap">
+                            <div class="sat-bar police" id="sat-police"></div>
+                        </div>
+                        <span class="sat-value" id="sat-police-val">--</span>
+                    </div>
+                    <div class="sat-row dim">
+                        <span>🚒 消防</span>
+                        <div class="sat-bar-wrap">
+                            <div class="sat-bar fire" id="sat-fire"></div>
+                        </div>
+                        <span class="sat-value" id="sat-fire-val">--</span>
+                    </div>
+                    <div class="sat-row dim">
+                        <span>🌳 环境</span>
+                        <div class="sat-bar-wrap">
+                            <div class="sat-bar environment" id="sat-environment"></div>
+                        </div>
+                        <span class="sat-value" id="sat-environment-val">--</span>
+                    </div>
+                    <div class="sat-row dim">
+                        <span>🚗 交通</span>
+                        <div class="sat-bar-wrap">
+                            <div class="sat-bar traffic" id="sat-traffic"></div>
+                        </div>
+                        <span class="sat-value" id="sat-traffic-val">--</span>
+                    </div>
+                    <div class="sat-row dim">
+                        <span>🏫 教育</span>
+                        <div class="sat-bar-wrap">
+                            <div class="sat-bar education" id="sat-education"></div>
+                        </div>
+                        <span class="sat-value" id="sat-education-val">--</span>
+                    </div>
+                </div>
+
+                <hr>
+                <h3>📈 经济概览</h3>
+                <div class="econ-info">
+                    <div>日收入: <span id="daily-income">¥0</span></div>
+                    <div>日支出: <span id="daily-expense">¥0</span></div>
+                    <div>商户数: <span id="shop-count">0</span></div>
+                    <div>就业率: <span id="employment-rate">0%</span></div>
+                </div>
+
+                <hr>
+                <h3 id="selected-title">📋 选中建筑信息</h3>
+                <div id="selected-info">
+                    <p class="placeholder">点击地图上的建筑查看详情</p>
+                </div>
+            </aside>
+
+            <!-- 中央地图 -->
+            <main id="map-container">
+                <canvas id="game-map"></canvas>
+                <div id="hover-tooltip" class="tooltip hidden"></div>
+            </main>
+
+            <!-- 右侧信息面板 -->
+            <aside id="info-panel">
+                <h3>🔧 建造面板</h3>
+                <div id="build-tools">
+                    <div class="tool-group">
+                        <h4>住宅区</h4>
+                        <button class="build-btn" data-type="residential" data-star="1" id="build-res1">
+                            🏠 一星住宅<br><small>¥5,000 | 4户</small>
+                        </button>
+                        <button class="build-btn locked" data-type="residential" data-star="2" id="build-res2">
+                            🏘️ 二星住宅<br><small>🔒 Lv.3 解锁</small>
+                        </button>
+                        <button class="build-btn locked" data-type="residential" data-star="3" id="build-res3">
+                            🏗️ 三星住宅<br><small>🔒 Lv.5 解锁</small>
+                        </button>
+                    </div>
+                    <div class="tool-group">
+                        <h4>高密度住宅</h4>
+                        <button class="build-btn" data-type="residentialHD" data-star="1" id="build-resHD1">
+                            🏢 一星公寓<br><small>¥15,000 | 12户</small>
+                        </button>
+                        <button class="build-btn locked" data-type="residentialHD" data-star="2" id="build-resHD2">
+                            🏙️ 二星公寓<br><small>🔒 Lv.3 解锁</small>
+                        </button>
+                        <button class="build-btn locked" data-type="residentialHD" data-star="3" id="build-resHD3">
+                            🌆 三星公寓<br><small>🔒 Lv.5 解锁</small>
+                        </button>
+                    </div>
+                    <div class="tool-group">
+                        <h4>商业区</h4>
+                        <button class="build-btn" data-type="commercial" data-star="1" id="build-com1">
+                            🏪 一星商业<br><small>¥8,000 | 3商户</small>
+                        </button>
+                        <button class="build-btn locked" data-type="commercial" data-star="2" id="build-com2">
+                            🏬 二星商业<br><small>🔒 Lv.3 解锁</small>
+                        </button>
+                        <button class="build-btn locked" data-type="commercial" data-star="3" id="build-com3">
+                            🛍️ 三星商业<br><small>🔒 Lv.5 解锁</small>
+                        </button>
+                    </div>
+                    <div class="tool-group">
+                        <h4>办公区</h4>
+                        <button class="build-btn" data-type="office" data-star="1" id="build-off1">
+                            🏢 一星办公<br><small>¥10,000 | 20岗位</small>
+                        </button>
+                        <button class="build-btn locked" data-type="office" data-star="2" id="build-off2">
+                            🏛️ 二星办公<br><small>🔒 Lv.3 解锁</small>
+                        </button>
+                        <button class="build-btn locked" data-type="office" data-star="3" id="build-off3">
+                            🏦 三星办公<br><small>🔒 Lv.5 解锁</small>
+                        </button>
+                    </div>
+                    <div class="tool-group">
+                        <h4>🏥 医疗</h4>
+                        <button class="build-btn" data-type="medical" data-star="1" id="build-medical1">
+                            🏥 社区诊所<br><small>¥6,000 | 覆盖200人</small>
+                        </button>
+                        <button class="build-btn locked" data-type="medical" data-star="2" id="build-medical2">
+                            🏨 综合医院<br><small>🔒 需科技研究</small>
+                        </button>
+                    </div>
+                    <div class="tool-group">
+                        <h4>🚔 治安</h4>
+                        <button class="build-btn locked" data-type="police" data-star="1" id="build-police1">
+                            🚔 治安岗亭<br><small>🔒 Lv.2 解锁</small>
+                        </button>
+                        <button class="build-btn locked" data-type="police" data-star="2" id="build-police2">
+                            👮 警察分局<br><small>🔒 需科技研究</small>
+                        </button>
+                    </div>
+                    <div class="tool-group">
+                        <h4>🚒 消防</h4>
+                        <button class="build-btn locked" data-type="fire" data-star="1" id="build-fire1">
+                            🚒 小型消防站<br><small>🔒 Lv.3 解锁</small>
+                        </button>
+                        <button class="build-btn locked" data-type="fire" data-star="2" id="build-fire2">
+                            🧯 区域消防局<br><small>🔒 需科技研究</small>
+                        </button>
+                    </div>
+                    <div class="tool-group">
+                        <h4>🏫 教育</h4>
+                        <button class="build-btn locked" data-type="education" data-star="1" id="build-education1">
+                            🏫 小学<br><small>🔒 Lv.2 解锁</small>
+                        </button>
+                        <button class="build-btn locked" data-type="education" data-star="2" id="build-education2">
+                            🎓 中学<br><small>🔒 需科技研究</small>
+                        </button>
+                    </div>
+                    <div class="tool-group">
+                        <h4>🌳 环境</h4>
+                        <button class="build-btn locked" data-type="park" data-star="1" id="build-park1">
+                            🌳 小公园<br><small>🔒 Lv.4 解锁</small>
+                        </button>
+                        <button class="build-btn locked" data-type="park" data-star="2" id="build-park2">
+                            🏞️ 大型公园<br><small>🔒 需科技研究</small>
+                        </button>
+                    </div>
+                    <div class="tool-group">
+                        <h4>工具</h4>
+                        <button class="build-btn tool-btn" id="btn-demolish" data-type="demolish">
+                            🔨 拆除
+                        </button>
+                    </div>
+                </div>
+
+                <hr>
+                <h3>📜 事件日志</h3>
+                <div id="event-log"></div>
+            </aside>
+        </div>
+
+        <!-- 数值配置面板 (可折叠) -->
+        <div id="config-panel-toggle" onclick="toggleConfigPanel()">⚙️ 数值微调面板</div>
+        <div id="config-panel" class="config-panel hidden">
+            <div id="config-panel-content"></div>
+            <div class="config-actions">
+                <button id="btn-apply-config" onclick="applyConfigChanges()">✅ 应用修改</button>
+                <button id="btn-set-default" onclick="setCurrentAsDefault()">💾 存为默认值</button>
+                <button id="btn-reset-config" onclick="resetConfigDefaults()">🔄 恢复默认值</button>
+                <button id="btn-export-config" onclick="exportConfig()">📋 导出JSON</button>
+                <button id="btn-import-config" onclick="importConfig()">📂 导入JSON</button>
+                <button id="btn-clear-default" onclick="clearCustomDefaults()">🏭 恢复出厂</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="simulation.js"></script>
+    <script src="renderer.js"></script>
+    <script src="ui.js"></script>
+    <script src="config-panel.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
